@@ -50,6 +50,48 @@ body, html, #category, #category1, #category2, #phrases, #movies, #songs, #chall
         text-align: center;
         margin: 0 auto 20px auto;
     }
+    #playerPanel{
+        width: 700px;
+        margin: 0 auto;
+        text-align: center;
+    }
+    #loginSection{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+    #playerNameInput{
+        width: 250px;
+        height: 45px;
+        padding: 8px 10px;
+        font-size: 20px;
+        border: 1px solid #333;
+        border-radius: 8px;
+        font-family: sans-serif;
+    }
+    #loginBtn{
+        width: 120px;
+        height: 45px;
+        line-height: 45px;
+        font-size: 24px;
+        color: white;
+        background-color: #147b14;
+        border-radius: 15px;
+        cursor: pointer;
+        user-select: none;
+    }
+    #loginBtn:hover{
+        background-color: #0f640f;
+    }
+    #playerWelcome, #playerStats, #playerFeedback{
+        margin: 6px auto;
+        font-size: 24px;
+        line-height: 28px;
+    }
+    #playerFeedback{
+        min-height: 28px;
+    }
     #buttonContainer{
         width: 700px;
         height: 75px;
@@ -333,6 +375,24 @@ body, html, #category, #category1, #category2, #phrases, #movies, #songs, #chall
             font-size: 25px;
             margin: 10px auto;
         }
+        #playerPanel{
+            width: 500px;
+        }
+        #playerNameInput{
+            width: 200px;
+            height: 35px;
+            font-size: 16px;
+        }
+        #loginBtn{
+            width: 90px;
+            height: 35px;
+            line-height: 35px;
+            font-size: 20px;
+        }
+        #playerWelcome, #playerStats, #playerFeedback{
+            font-size: 16px;
+            line-height: 20px;
+        }
         #buttonContainer{
             width: 500px;
             height: 60px;
@@ -515,6 +575,27 @@ body, html, #category, #category1, #category2, #phrases, #movies, #songs, #chall
         }
         #introText p, #multiText p{
             font-size: 18px;
+        }
+        #playerPanel{
+            width: 90%;
+        }
+        #loginSection{
+            flex-direction: column;
+            gap: 8px;
+        }
+        #playerNameInput{
+            width: 100%;
+            max-width: 260px;
+        }
+        #loginBtn{
+            width: 140px;
+            height: 40px;
+            line-height: 40px;
+            font-size: 20px;
+        }
+        #playerWelcome, #playerStats, #playerFeedback{
+            font-size: 14px;
+            line-height: 18px;
         }
         #buttonContainer{
             width: 90%;

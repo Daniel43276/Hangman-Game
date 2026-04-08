@@ -9,6 +9,17 @@ var movies = ["Frankly, my dear, I don't give a damn", "May the Force be with yo
 var songs = ["I came in like a wrecking ball", "Yesterday all my troubles seemed so far away", "Work, work, work, work, work", "Just a small town girl", "I still haven't found what I'm looking for", "Annie are you OK?", "Nah nah nah nah nah nah nah, nah nah nah nah, hey Jude", "Is this the real life? Is this just fantasy?", "We don't need no education", "Have you ever seen the rain?", "She's got eyes of the bluest skys", "So close, no matter how far", "I don't want to miss a thing", "Take my hand, we'll make it, I swear", "That's me in the corner", "A mulatto, an albino, a mosquito, my libido", "You've been thunderstruck", "Another one bites the dust", "Eye of the tiger", "B-B-B-Bennie and the Jets", "Sing us a song you're the piano man", "Hello darkness my old friend", "Somewhere over the rainbow blue birds fly", "Don't worry about a thing", "Imagine there's no heaven", "Can you feel the love tonight?"];
 var challenges = ["A"];
 
+function initializeApp(){
+    draw();
+    if(typeof window.initPlayerSession === "function"){
+        window.initPlayerSession();
+    }
+}
+
+if(typeof window !== "undefined"){
+    window.onload = initializeApp;
+}
+
 function sp(){
     document.getElementById('introPage').style.display = "none";
     document.getElementById('multiPage').style.display = "none";
@@ -46,6 +57,9 @@ function song(){
 }
 
 function challenge(){
+    if(typeof window.prepareForNewGame === "function"){
+        window.prepareForNewGame();
+    }
     rand = Math.floor(Math.random()*challenges.length);
     word = challenges[rand];
     numChar = 1;
@@ -88,6 +102,9 @@ function challengeGuess(){
         hang();
     }
     if(numRight==1){
+        if(typeof window.recordGameOutcome === "function"){
+            window.recordGameOutcome(false);
+        }
         results.style.visibility = "visible";
         results.style.color = "red";
         results.innerHTML = "You lose!";        
@@ -114,6 +131,9 @@ function challengeGuess(){
         document.getElementById('home').style.display = "block";
     }
     if(numWrong==25){
+        if(typeof window.recordGameOutcome === "function"){
+            window.recordGameOutcome(true);
+        }
         results.style.visibility = "visible";
         results.style.color = "#00b100";
         results.innerHTML = "You win!";        
@@ -153,6 +173,9 @@ function readText(){
 }
 
 function hangman(){
+    if(typeof window.prepareForNewGame === "function"){
+        window.prepareForNewGame();
+    }
     var x = word.length;
         if(x==0){
             alert("Please enter something into the text box.");
@@ -392,6 +415,9 @@ function guessLetter(){
         }
     }
     if(numWrong==7){
+        if(typeof window.recordGameOutcome === "function"){
+            window.recordGameOutcome(false);
+        }
         results.innerHTML = "You lose!<br>Keep guessing until you get it right.";
         document.getElementById('again').style.display = "block";
         document.getElementById('home').style.display = "block";
@@ -437,6 +463,9 @@ function win(){
         }
     }
     else{
+        if(typeof window.recordGameOutcome === "function"){
+            window.recordGameOutcome(true);
+        }
         results.innerHTML = "You win!";
         document.getElementById('letterBank').style.display = "none";
         again.style.display = "block";
