@@ -1,3 +1,6 @@
+/**
+ * @jest-environment jsdom
+ */
 const {
   playerSessionState,
   loginCurrentPlayer,
@@ -149,10 +152,13 @@ describe("player session UI flow", () => {
     );
 
     initPlayerSession();
-    const enterEvent = new KeyboardEvent("keydown", { key: "Enter" });
+    const enterEvent = new window.Event("keydown", {
+      bubbles: true,
+      cancelable: true,
+    });
+    Object.defineProperty(enterEvent, "key", { value: "Enter" });
     document.getElementById("playerNameInput").dispatchEvent(enterEvent);
-
-    await Promise.resolve();
+    await new Promise((resolve) => setTimeout(resolve, 0));
     await Promise.resolve();
 
     expect(playerSessionState.isLoggedIn).toBe(true);
