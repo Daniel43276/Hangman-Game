@@ -1,5 +1,20 @@
 {
+  "scripts": {
+    "dev": "vite",
+    "start": "node server/index.js",
+    "test": "jest --runInBand",
+    "test:api": "jest --runInBand tests/api",
+    "test:ui": "jest --runInBand tests/ui"
+  },
   "devDependencies": {
+    "jest": "^30.3.0",
+    "jest-environment-jsdom": "^30.3.0",
+    "supertest": "^7.2.2",
     "vite": "^7.3.1"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1026.0",
+    "@aws-sdk/lib-dynamodb": "^3.1026.0",
+    "express": "^5.2.1"
   }
 }

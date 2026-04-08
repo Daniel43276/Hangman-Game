@@ -7,8 +7,8 @@
     <title>Online Hangman</title>
     <link rel="stylesheet" type="text/css" href="style.css" />
     <link href='https://fonts.googleapis.com/css?family=Architects+Daughter|Gloria+Hallelujah' rel='stylesheet' type='text/css'>
+    <script type="text/javascript" src="playerSession.js"></script>
     <script type="text/javascript" src="script.js"></script>
-    <script>window.onload = draw;</script>
 </head>
 
 <body>
@@ -16,6 +16,15 @@
         <div id="introText">
             <p>Welcome to online hangman!</p>
             <p>Select single player or multiplayer to begin!</p>
+            <div id="playerPanel">
+                <div id="loginSection">
+                    <input id="playerNameInput" type="text" maxlength="30" placeholder="Enter player name" />
+                    <div id="loginBtn" onclick="loginCurrentPlayer()">Login</div>
+                </div>
+                <p id="playerWelcome"></p>
+                <p id="playerStats"></p>
+                <p id="playerFeedback"></p>
+            </div>
             <div id="buttonContainer">
                 <div id="sp" onclick="sp()">Single player</div>
                 <div id="mp" onclick="mp()">Multiplayer</div>
